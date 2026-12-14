@@ -5,6 +5,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.responses import RedirectResponse
 from sqlalchemy import Engine, exists, insert, select
 
 from . import schemas
@@ -56,6 +57,11 @@ def create_app(db_file: str | Path | None = None, seed_if_new: bool = True) -> F
     deal_query = select(deals, organizations.c.name.label("organization_name")).select_from(
         deals.join(organizations)
     )
+
+    @app.get("/", include_in_schema=False)
+    def root():
+        # The backend has no pages of its own; send visitors to the API docs.
+        return RedirectResponse("/docs")
 
     # Organizations
 

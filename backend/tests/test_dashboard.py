@@ -31,15 +31,16 @@ def test_open_figures():
     assert figures["open_deal_count"] == 5
     assert figures["open_pipeline_value"] == 10500
     assert figures["won_this_month"] == 7800
+    assert figures["won_this_month_count"] == 2
 
 
 def test_pipeline_by_stage_in_stage_order():
     figures = compute_dashboard(DEALS, TODAY)
     assert figures["pipeline_by_stage"] == [
-        {"stage": "New", "value": 1500},
-        {"stage": "Qualified", "value": 2000},
-        {"stage": "Proposal", "value": 3000},
-        {"stage": "Negotiation", "value": 4000},
+        {"stage": "New", "value": 1500, "count": 2},
+        {"stage": "Qualified", "value": 2000, "count": 1},
+        {"stage": "Proposal", "value": 3000, "count": 1},
+        {"stage": "Negotiation", "value": 4000, "count": 1},
     ]
 
 
@@ -61,8 +62,9 @@ def test_won_and_lost_are_left_out_of_open_figures():
     )
     assert figures["open_deal_count"] == 0
     assert figures["open_pipeline_value"] == 0
-    assert all(s["value"] == 0 for s in figures["pipeline_by_stage"])
+    assert all(s["value"] == 0 and s["count"] == 0 for s in figures["pipeline_by_stage"])
     assert figures["won_this_month"] == 100
+    assert figures["won_this_month_count"] == 1
 
 
 def test_no_deals():

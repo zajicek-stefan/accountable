@@ -41,11 +41,11 @@ Builds what `docs/spec.md` describes. The repo has no app code yet, so almost ev
 Root `package.json` and `pyproject.toml`; the tables, API, validation, dashboard figures and seed; `npm run seed`; the pytest tests.
 *Done when* `uv run pytest` passes and `curl /api/dashboard` returns sensible figures.
 
-**Phase 2: Frontend shell and tables**
+**Phase 2: Frontend shell and tables** (done)
 Vite app, theme, nav bar, the Organizations, Contacts and Deals pages with tables, badges and Add dialogs; `npm run dev` runs both halves.
 *Done when* a record can be added on each page and is still there after a refresh and a restart.
 
-**Phase 3: Dashboard**
+**Phase 3: Dashboard** (done)
 Figure cards and the two charts, matching `docs/mockups/dashboard.html`, including the extras the mockup adds (stage breakdown, deal tiles, change against last month, trend line, six-month total and average). Extend `/api/dashboard` with the per-stage deal counts and the number of deals won this month that those need.
 *Done when* the page matches the mockup and its figures change after a deal is added.
 

@@ -142,3 +142,9 @@ def test_adding_an_open_deal_raises_the_pipeline(client):
     after = client.get("/api/dashboard").json()
     assert after["open_pipeline_value"] == before + 2500
     assert after["open_deal_count"] == 1
+
+
+def test_root_redirects_to_api_docs(client):
+    response = client.get("/", follow_redirects=False)
+    assert response.status_code == 307
+    assert response.headers["location"] == "/docs"

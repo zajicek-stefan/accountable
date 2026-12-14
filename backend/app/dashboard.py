@@ -29,16 +29,24 @@ def compute_dashboard(deals: Iterable[DealLike], today: date) -> dict:
     won = [d for d in deals if d.stage == "Won"]
 
     won_totals: dict[tuple[int, int], int] = {}
+    won_counts: dict[tuple[int, int], int] = {}
     for d in won:
         key = (d.close_date.year, d.close_date.month)
         won_totals[key] = won_totals.get(key, 0) + d.value
+        won_counts[key] = won_counts.get(key, 0) + 1
+    this_month = (today.year, today.month)
 
     return {
         "open_deal_count": len(open_deals),
         "open_pipeline_value": sum(d.value for d in open_deals),
-        "won_this_month": won_totals.get((today.year, today.month), 0),
+        "won_this_month": won_totals.get(this_month, 0),
+        "won_this_month_count": won_counts.get(this_month, 0),
         "pipeline_by_stage": [
-            {"stage": s, "value": sum(d.value for d in open_deals if d.stage == s)}
+            {
+                "stage": s,
+                "value": sum(d.value for d in open_deals if d.stage == s),
+                "count": sum(1 for d in open_deals if d.stage == s),
+            }
             for s in OPEN_STAGES
         ],
         "won_by_month": [

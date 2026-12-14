@@ -53,6 +53,7 @@ class Deal(DealIn):
 class StageValue(BaseModel):
     stage: str
     value: int
+    count: int
 
 
 class MonthValue(BaseModel):
@@ -64,5 +65,6 @@ class Dashboard(BaseModel):
     open_deal_count: int
     open_pipeline_value: int
     won_this_month: int
+    won_this_month_count: int
     pipeline_by_stage: list[StageValue]
     won_by_month: list[MonthValue]
