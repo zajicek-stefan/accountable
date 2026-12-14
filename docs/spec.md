@@ -66,6 +66,7 @@ Follows the brand skill (`.claude/skills/brand/SKILL.md`), light mode only, for 
 - **Ink**: Midnight `#073B4C` for text. Sea Green and Marigold are never used for small text on white; a darker shade is used where they label things.
 - **Buttons**: primary (Add, Save) is Sea Green with Midnight text; secondary (Cancel) is white with Midnight text.
 - **Dashboard**: three figure cards in a row, then the two charts side by side in panels. Pipeline bars by stage use Sea Green, Marigold, Coral, Cerulean in stage order. Revenue-won bars use Sea Green. No gradients.
+- **Dashboard mockup**: the dashboard follows the mockup in `docs/mockups/dashboard.html`. Where it differs from this spec, the mockup wins.
 - **Badges**: Deal stages New, Qualified, Proposal, Negotiation use the same four colors as the chart; Won is Sea Green, Lost is Raspberry with white text. Contact status: Lead Marigold, Qualified Cerulean (white text), Customer Sea Green.
 - **Money**: always with its currency, e.g. `$12,000 USD`; chart axes use short forms such as `$12k`.
 - **Copy**: short, plain labels ("Add deal", "Open pipeline", "Won this month"), no exclamation marks. Empty tables say "No deals yet."
