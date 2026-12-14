@@ -1,0 +1,9 @@
+{
+  "name": "accountable",
+  "private": true,
+  "scripts": {
+    "dev:backend": "uv run uvicorn backend.app.main:app --reload --port 8000",
+    "seed": "uv run python -m backend.app.seed",
+    "test": "uv run pytest"
+  }
+}
